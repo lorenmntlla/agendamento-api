@@ -1,7 +1,6 @@
 package dev.lorenmntlla.agendamento_api.repository;
 
 import dev.lorenmntlla.agendamento_api.domain.Agendamento;
-import dev.lorenmntlla.agendamento_api.domain.StatusAgendamento;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 

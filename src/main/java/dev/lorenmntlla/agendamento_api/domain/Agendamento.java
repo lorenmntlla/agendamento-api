@@ -60,9 +60,16 @@ public class Agendamento {
         status = StatusAgendamento.CONFIRMADO;
     }
 
+    public void realizar() {
+        if (status != StatusAgendamento.CONFIRMADO)
+            throw new IllegalStateException("Apenas agendamentos CONFIRMADOS podem ser realizados");
+
+        status = StatusAgendamento.REALIZADO;
+    }
+
     public void cancelar() {
-        if (status == StatusAgendamento.REALIZADO)
-            throw new IllegalStateException("Agendamento já realizado não pode ser cancelado.");
+        if (status != StatusAgendamento.CONFIRMADO && status != StatusAgendamento.AGENDADO)
+            throw new IllegalStateException("Apenas agendamentos CONFIRMADOS ou AGENDADOS podem ser cancelados");
 
         status = StatusAgendamento.CANCELADO;
     }

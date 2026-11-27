@@ -39,16 +39,20 @@ public class Agendamento {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 9)
-    private StatusAgendamento status = StatusAgendamento.AGENDADO;
+    private StatusAgendamento status;
 
     protected Agendamento() {
     }
 
-    public Agendamento(Paciente paciente, Profissional profissional, Unidade unidade, LocalDateTime dataHora) {
-        this.paciente = paciente;
-        this.profissional = profissional;
-        this.unidade = unidade;
-        this.dataHora = dataHora;
+    public Agendamento(Paciente paciente, Profissional profissional, Unidade unidade, LocalDateTime inicio, LocalDateTime fim) {
+        this.paciente = Objects.requireNonNull(paciente);
+        this.profissional = Objects.requireNonNull(profissional);
+        this.unidade = Objects.requireNonNull(unidade);
+        this.inicio = Objects.requireNonNull(inicio);
+        this.fim = Objects.requireNonNull(fim);
+        this.status = StatusAgendamento.AGENDADO;
+    }
+
 
     }
 

@@ -37,7 +37,16 @@ public class Agendamento {
     @Column(nullable = false, length = 9)
     private StatusAgendamento status = StatusAgendamento.AGENDADO;
 
-    protected Agendamento() {}
+    protected Agendamento() {
+    }
+
+    public Agendamento(Paciente paciente, Profissional profissional, Unidade unidade, LocalDateTime dataHora) {
+        this.paciente = paciente;
+        this.profissional = profissional;
+        this.unidade = unidade;
+        this.dataHora = dataHora;
+
+    }
 
     public void cancelar() {
         if (status == StatusAgendamento.REALIZADO)

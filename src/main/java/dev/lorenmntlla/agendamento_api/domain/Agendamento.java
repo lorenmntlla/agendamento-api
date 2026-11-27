@@ -12,6 +12,7 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 import java.time.LocalDateTime;
+import java.util.Objects;
 
 @Entity
 @Table(name = "agendamentos")
@@ -31,7 +32,10 @@ public class Agendamento {
     private Unidade unidade;
 
     @Column(nullable = false)
-    private LocalDateTime dataHora;
+    private LocalDateTime inicio;
+
+    @Column(nullable = false)
+    private LocalDateTime fim;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 9)
@@ -71,8 +75,12 @@ public class Agendamento {
         return unidade;
     }
 
-    public LocalDateTime getDataHora() {
-        return dataHora;
+    public LocalDateTime getInicio() {
+        return inicio;
+    }
+
+    public LocalDateTime getFim() {
+        return fim;
     }
 
     public StatusAgendamento getStatus() {

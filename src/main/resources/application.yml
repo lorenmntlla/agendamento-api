@@ -1,0 +1,8 @@
+spring:
+  application:
+    name: agendamento-api
+    jpa:
+      hibernate:
+        ddl-auto: true
+      show-sql: true
+      open-in-view: false

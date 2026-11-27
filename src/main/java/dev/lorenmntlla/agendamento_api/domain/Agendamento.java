@@ -53,14 +53,18 @@ public class Agendamento {
         this.status = StatusAgendamento.AGENDADO;
     }
 
+    public void confirmar() {
+        if (status != StatusAgendamento.AGENDADO)
+            throw new IllegalStateException("Apenas agendamentos AGENDADOS podem ser confirmados.");
 
+        status = StatusAgendamento.CONFIRMADO;
     }
 
     public void cancelar() {
         if (status == StatusAgendamento.REALIZADO)
             throw new IllegalStateException("Agendamento já realizado não pode ser cancelado.");
 
-        this.status = StatusAgendamento.CANCELADO;
+        status = StatusAgendamento.CANCELADO;
     }
 
     public Long getId() {

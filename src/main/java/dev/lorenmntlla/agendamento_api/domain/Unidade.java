@@ -18,16 +18,16 @@ public class Unidade {
     @Column(nullable = false, length = 128)
     private String nome;
 
-    @Column(nullable = false, unique = true, length = 8)
+    @Column(nullable = false, length = 8)
     private String cep;
 
-    @Column(nullable = false, unique = true, length = 8)
-    private Integer numero;
+    @Column(nullable = false, length = 8)
+    private String numero;
 
     protected Unidade() {
     }
 
-    public Unidade(String nome, String cep, Integer numero) {
+    public Unidade(String nome, String cep, String numero) {
         this.nome = nome;
         this.cep = cep;
         this.numero = numero;
@@ -45,7 +45,7 @@ public class Unidade {
         return cep;
     }
 
-    public Integer getNumero() {
+    public String getNumero() {
         return numero;
     }
 }
